@@ -119,7 +119,7 @@ export const deltaCapital: ClientConfig = {
       ],
     },
     select: {
-      label: "Valor pretendido de crédito",
+      label: "Valor pretendido de crédito habitação",
       placeholder: "Selecione uma opção",
       // TODO: o design não define os escalões — confirmar com o cliente
       options: [

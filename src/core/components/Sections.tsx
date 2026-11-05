@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { ClientConfig, ExplainerSection, HeroSection } from "../types";
 import { Icon } from "./Icon";
 import { LeadForm } from "./LeadForm";
@@ -41,7 +42,7 @@ function Hero({ s }: { s: HeroSection }) {
   );
 }
 
-function Explainer({ s }: { s: ExplainerSection }) {
+function Explainer({ s, form }: { s: ExplainerSection; form?: ReactNode }) {
   return (
     <section className="explainer">
       <div className="container explainer-inner">
@@ -55,8 +56,7 @@ function Explainer({ s }: { s: ExplainerSection }) {
               <Icon name="arrow" size={16} />
             </a>
           )}
-        </div>
-        <div className="steps-wrap">
+          <div className="steps-wrap">
           <h3>{s.stepsTitle}</h3>
           <ol className="steps">
             {s.steps.map((st, i) => (
@@ -72,7 +72,9 @@ function Explainer({ s }: { s: ExplainerSection }) {
               </li>
             ))}
           </ol>
+          </div>
         </div>
+        {form}
       </div>
     </section>
   );
@@ -80,17 +82,30 @@ function Explainer({ s }: { s: ExplainerSection }) {
 
 export function Sections({ config }: { config: ClientConfig }) {
   return (
-    <>
+    <div className="page">
       {config.sections.map((s, i) => {
+        const next = config.sections[i + 1];
+        const prev = config.sections[i - 1];
+        if (s.type === "form" && prev?.type === "explainer") return null;
         switch (s.type) {
           case "hero":
             return <Hero key={i} s={s} />;
           case "explainer":
-            return <Explainer key={i} s={s} />;
+            return (
+              <Explainer
+                key={i}
+                s={s}
+                form={
+                  next?.type === "form" ? (
+                    <LeadForm config={config} embedded />
+                  ) : undefined
+                }
+              />
+            );
           case "form":
             return <LeadForm key={i} config={config} />;
         }
       })}
-    </>
+    </div>
   );
 }

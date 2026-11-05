@@ -71,27 +71,29 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   background: var(--primary-soft); opacity: .35; border-radius: 0 0 0 100%;
 }
 .hero-copy { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; }
-.hero h1 { font-size: 2.15rem; line-height: 1.17; font-weight: 800; white-space: pre-line; margin-top: 1rem; }
-.lead { font-size: .9375rem; line-height: 1.45; max-width: 24rem; margin-top: 1rem; }
-.benefits { display: flex; flex-wrap: nowrap; gap: 1.6rem; margin-top: 1.6rem; }
+.hero h1 { font-size: 1.85rem; line-height: 1.17; font-weight: 800; white-space: pre-line; margin-top: .7rem; }
+.lead { font-size: .9375rem; line-height: 1.45; max-width: 24rem; margin-top: .7rem; }
+.benefits { display: flex; flex-wrap: nowrap; gap: 1.6rem; margin-top: 1.1rem; }
 .benefits li { display: flex; align-items: center; gap: .6rem; font-size: .625rem; line-height: 1.5; max-width: 8.4rem; }
 .benefits li:last-child { max-width: 8.8rem; }
-.hero .btn-lg { margin-top: 2rem; }
-.hero-media { position: relative; z-index: 1; border-radius: 1.4rem 0 0 1.4rem; overflow: hidden; aspect-ratio: 446 / 417; margin-right: -2.5rem; box-shadow: 0 1.5rem 3.5rem -1.5rem rgba(18, 48, 77, .35); }
+.hero .btn-lg { margin-top: 1.3rem; }
+.hero-media { position: relative; z-index: 1; border-radius: 1.4rem 0 0 1.4rem; overflow: hidden; aspect-ratio: 446 / 340; margin-right: -2.5rem; box-shadow: 0 1.5rem 3.5rem -1.5rem rgba(18, 48, 77, .35); }
 .hero-media img { width: 100%; height: 100%; object-fit: cover; }
 .hero-caption { position: absolute; right: 3rem; bottom: 1.6rem; display: flex; flex-direction: column; align-items: flex-start; color: #fff; font-style: italic; font-family: "Brush Script MT", "Segoe Script", cursive; font-size: 1rem; line-height: 1.25; transform: rotate(-8deg); text-shadow: 0 1px 8px rgba(0,0,0,.4); }
 
 /* Explainer */
 .explainer { padding: 2.9rem 0 3rem; }
-.explainer-inner { display: grid; grid-template-columns: 19.5rem 1fr; gap: 1.8rem; align-items: start; }
+.explainer-inner { display: grid; grid-template-columns: 19.5rem 1fr; gap: 2.4rem; align-items: start; }
 .explainer-copy { display: flex; flex-direction: column; align-items: flex-start; padding-top: .35rem; }
 .explainer h2 { font-size: 1.75rem; line-height: 1.17; font-weight: 800; white-space: pre-line; margin-top: .55rem; }
 .explainer-copy p:not(.eyebrow) { color: var(--muted); font-size: .84rem; line-height: 1.5; margin-top: 1rem; }
 .explainer-copy .btn { margin-top: 1.4rem; }
 .steps-wrap h3 { font-size: 1.3rem; font-weight: 800; margin: .3rem 0 1.15rem; }
-.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-.step { position: relative; background: color-mix(in srgb, var(--surface) 35%, var(--bg)); border-radius: .9rem; padding: 1.1rem 1.1rem 1.2rem; box-shadow: 0 .2rem .8rem -.4rem rgba(18, 48, 77, .12); min-height: 10.2rem; }
-.step:not(:last-child)::after { content: ""; position: absolute; right: -1.05rem; top: 4.05rem; width: .55rem; height: .55rem; border-top: 1.5px solid var(--navy); border-right: 1.5px solid var(--navy); transform: rotate(45deg); }
+.explainer-copy .steps-wrap { width: 100%; margin-top: 1.6rem; }
+.explainer-copy .steps-wrap h3 { font-size: 1.1rem; margin: 0 0 .8rem; }
+.steps { display: grid; grid-template-columns: 1fr; gap: .8rem; }
+.form-embedded .form-card { width: 100%; }
+.step { position: relative; background: color-mix(in srgb, var(--surface) 35%, var(--bg)); border-radius: .9rem; padding: 1.1rem 1.1rem 1.2rem; box-shadow: 0 .2rem .8rem -.4rem rgba(18, 48, 77, .12); min-height: 0; padding: .9rem 1rem; }
 .step-head { display: flex; align-items: center; gap: 1rem; margin-bottom: .9rem; color: var(--navy); }
 .step-num { display: grid; place-items: center; width: 1.65rem; height: 1.65rem; border-radius: 50%; background: var(--primary); color: var(--navy); font-weight: 700; font-size: .75rem; }
 .step-icon svg { width: 1.9rem; height: 1.9rem; }
@@ -195,14 +197,18 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--primary); o
   .btn-sm { height: 2.4rem; font-size: .8rem; }
   .hero-inner { grid-template-columns: 1fr; gap: 1.5rem; }
   .hero-inner::before { display: none; }
-  .hero-media { order: -1; margin-right: 0; border-radius: 1.2rem; aspect-ratio: 4 / 3; }
+  .hero-media { order: 0; margin: .75rem 1.25rem 0; border-radius: 1.2rem; aspect-ratio: 4 / 3; }
   .hero h1 { font-size: 2rem; white-space: normal; }
   .lead { font-size: 1rem; max-width: none; }
   .benefits { flex-wrap: wrap; gap: 1rem 1.5rem; }
   .benefits li { font-size: .8rem; max-width: none; }
   .hero .btn-lg { height: 3rem; font-size: .9rem; }
   .pill { font-size: .65rem; height: 1.7rem; }
-  .explainer-inner { grid-template-columns: 1fr; gap: 2rem; }
+  .page { display: flex; flex-direction: column; }
+  .hero, .hero-inner, .explainer, .explainer-inner { display: contents; }
+  .hero-copy { order: 2; padding: 1.5rem 1.25rem 0; }
+  .explainer-copy { order: 3; padding: 2.2rem 1.25rem 2.4rem; }
+  .form-embedded { order: 1; padding: 1.25rem 1.25rem 0; }
   .explainer h2 { font-size: 1.8rem; white-space: normal; }
   .explainer-copy p:not(.eyebrow) { font-size: 1rem; }
   .eyebrow { font-size: .7rem; }

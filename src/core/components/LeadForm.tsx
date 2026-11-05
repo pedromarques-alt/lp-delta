@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { ClientConfig } from "../types";
 import { Icon } from "./Icon";
@@ -11,10 +11,32 @@ type Status = "idle" | "sending" | "ok" | "error";
 
 const SITE_KEY = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
 
-export function LeadForm({ config }: { config: ClientConfig }) {
+export function LeadForm({
+  config,
+  embedded = false,
+}: {
+  config: ClientConfig;
+  embedded?: boolean;
+}) {
   const f = config.form;
   const [choice, setChoice] = useState(f.choice.options[0]?.value ?? "");
   const [status, setStatus] = useState<Status>("idle");
+  const [step, setStep] = useState<1 | 2>(1);
+  const step1Ref = useRef<HTMLDivElement>(null);
+
+  function goNext() {
+    const fields = step1Ref.current?.querySelectorAll<
+      HTMLInputElement | HTMLSelectElement
+    >("input, select");
+    for (const el of Array.from(fields ?? [])) {
+      if (!el.checkValidity()) {
+        el.reportValidity();
+        return;
+      }
+    }
+    setStep(2);
+    document.getElementById(f.id)?.scrollIntoView({ block: "start" });
+  }
   const { consent, ready } = useConsent(config);
   const accepted = consent?.status === "accepted";
 
@@ -54,6 +76,7 @@ export function LeadForm({ config }: { config: ClientConfig }) {
       if (!res.ok) throw new Error("bad status");
       setStatus("ok");
       form.reset();
+      setStep(1);
       (window as unknown as { dataLayer?: unknown[] }).dataLayer?.push({
         event: "generate_lead",
       });
@@ -68,26 +91,23 @@ export function LeadForm({ config }: { config: ClientConfig }) {
   }
 
   return (
-    <section className="form-section" id={f.id}>
-      <div className="container">
+    <Wrapper embedded={embedded} id={f.id}>
         <div className="form-card">
           <div className="form-top">
             <span className="pill pill-sm">{f.badge}</span>
-            {f.progress && (
-              <div className="progress" aria-hidden="true">
+            <div className="progress" aria-hidden="true">
                 <span>
-                  {f.progress.current} de {f.progress.total}
+                  {step} de 2
                 </span>
                 <div className="bar">
                   <div
                     className="bar-fill"
                     style={{
-                      width: `${(f.progress.current / f.progress.total) * 100}%`,
+                      width: `${(step / 2) * 100}%`,
                     }}
                   />
                 </div>
-              </div>
-            )}
+            </div>
           </div>
           <h2>{f.title}</h2>
           <p className="form-sub">{f.subtitle}</p>
@@ -118,6 +138,7 @@ export function LeadForm({ config }: { config: ClientConfig }) {
                 className={ready && !accepted ? "form-locked" : undefined}
                 inert={ready && !accepted}
               >
+              <div ref={step1Ref} hidden={step !== 1}>
               <fieldset className="field">
                 <legend>
                   {f.choice.label} <span className="req">*</span>
@@ -146,6 +167,37 @@ export function LeadForm({ config }: { config: ClientConfig }) {
                 [
                   ["phase", f.phaseSelect],
                   ["amount", f.select],
+                ] as const
+              ).map(([name, sel]) => (
+                <div className="field" key={name}>
+                  <label htmlFor={name}>
+                    {sel.label} <span className="req">*</span>
+                  </label>
+                  <select id={name} name={name} required defaultValue="">
+                    <option value="" disabled>
+                      {sel.placeholder}
+                    </option>
+                    {sel.options.map((o) => (
+                      <option key={o} value={o}>
+                        {o}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              ))}
+              <button
+                type="button"
+                className="btn btn-primary btn-block"
+                onClick={goNext}
+              >
+                Continuar
+                <Icon name="arrow" size={16} />
+              </button>
+              </div>
+
+              <div hidden={step !== 2}>
+              {(
+                [
                   ["income", f.incomeSelect],
                 ] as const
               ).map(([name, sel]) => (
@@ -165,7 +217,6 @@ export function LeadForm({ config }: { config: ClientConfig }) {
                   </select>
                 </div>
               ))}
-
               <div className="field-row">
                 <div className="field">
                   <label htmlFor="name">
@@ -247,6 +298,13 @@ export function LeadForm({ config }: { config: ClientConfig }) {
               )}
 
               <button
+                type="button"
+                className="btn btn-ghost btn-block"
+                onClick={() => setStep(1)}
+              >
+                Voltar
+              </button>
+              <button
                 type="submit"
                 className="btn btn-primary btn-block"
                 disabled={status === "sending" || !accepted}
@@ -266,10 +324,32 @@ export function LeadForm({ config }: { config: ClientConfig }) {
                 {f.privacyNote}
               </p>
               </div>
+              </div>
             </form>
           )}
         </div>
+    </Wrapper>
+  );
+}
+
+function Wrapper({
+  embedded,
+  id,
+  children,
+}: {
+  embedded: boolean;
+  id: string;
+  children: React.ReactNode;
+}) {
+  if (embedded)
+    return (
+      <div className="form-embedded" id={id}>
+        {children}
       </div>
+    );
+  return (
+    <section className="form-section" id={id}>
+      <div className="container">{children}</div>
     </section>
   );
 }
