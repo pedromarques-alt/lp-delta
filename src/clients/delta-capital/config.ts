@@ -39,7 +39,7 @@ export const deltaCapital: ClientConfig = {
       "Comparamos propostas de vários bancos e acompanhamos todo o processo para encontrar o melhor crédito habitação para si, sem custos de intermediação para o cliente.",
   },
 
-  header: { cta: { label: "Contactar", href: "#simulacao" } },
+  header: { cta: { label: "Preencha o Formulário", href: "#simulacao" } },
 
   sections: [
     {
@@ -54,7 +54,7 @@ export const deltaCapital: ClientConfig = {
         "Acompanhamento especializado.",
         "Sem custos de intermediação para o cliente",
       ],
-      cta: { label: "Quero saber qual a minha solução", href: "#simulacao" },
+      cta: { label: "Preencha o Formulário", href: "#simulacao" },
       image: {
         src: "/clients/delta-capital/hero.jpg",
         alt: "Casal a ver um tablet no meio de caixas de mudança",
