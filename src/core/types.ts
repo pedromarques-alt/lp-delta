@@ -156,6 +156,16 @@ export interface ClientConfig {
   footer: FooterConfig;
   legal: LegalData;
   tracking?: TrackingConfig;
+  /** Página de agradecimento (/obrigado), para onde se vai após submeter o formulário */
+  thankYou: {
+    seoTitle: string;
+    badge: string;
+    title: string;
+    text: string;
+    stepsTitle: string;
+    steps: { icon: IconName; title: string; text: string }[];
+    back: Cta;
+  };
   /** Textos do cookie banner */
   cookies: {
     text: string;

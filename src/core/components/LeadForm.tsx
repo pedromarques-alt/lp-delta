@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import type { ClientConfig } from "../types";
 import { Icon } from "./Icon";
 import { saveConsent, useConsent } from "../consent";
@@ -23,6 +24,7 @@ export function LeadForm({
   const [status, setStatus] = useState<Status>("idle");
   const [step, setStep] = useState<1 | 2>(1);
   const step1Ref = useRef<HTMLDivElement>(null);
+  const router = useRouter();
 
   function goNext() {
     const fields = step1Ref.current?.querySelectorAll<
@@ -84,6 +86,7 @@ export function LeadForm({
         "track",
         "Lead"
       );
+      router.push("/obrigado");
     } catch (err) {
       console.error("[lead] envio falhou", err);
       setStatus("error");

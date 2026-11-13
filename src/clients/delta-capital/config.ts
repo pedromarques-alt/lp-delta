@@ -168,6 +168,32 @@ export const deltaCapital: ClientConfig = {
       "Li e aceito que os meus dados sejam tratados para me contactarem sobre este pedido, nos termos da",
   },
 
+  thankYou: {
+    seoTitle: "Pedido enviado",
+    badge: "Pedido recebido",
+    title: "Obrigado! Recebemos o seu pedido.",
+    text: "A nossa equipa vai analisar o seu perfil e entrar em contacto consigo em breve para apresentar as melhores soluções.",
+    stepsTitle: "O que acontece a seguir?",
+    steps: [
+      {
+        icon: "profile",
+        title: "Análise do perfil",
+        text: "Avaliamos a sua situação financeira e os seus objetivos.",
+      },
+      {
+        icon: "bank",
+        title: "Contacto da nossa equipa",
+        text: "Um consultor contacta-o para esclarecer dúvidas e recolher o que falta.",
+      },
+      {
+        icon: "docs",
+        title: "Propostas e acompanhamento",
+        text: "Comparamos propostas dos bancos parceiros e acompanhamos todo o processo.",
+      },
+    ],
+    back: { label: "Voltar ao início", href: "/" },
+  },
+
   footer: {
     partners: {
       title: "Parceiros de confiança",
