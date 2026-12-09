@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import type { ClientConfig } from "../types";
 import { Icon } from "./Icon";
 import { saveConsent, useConsent } from "../consent";
+import { NETAFF_KEY } from "./NetaffiliationPixel";
 import { getRecaptchaToken, loadRecaptcha } from "./recaptcha";
 
 type Status = "idle" | "sending" | "ok" | "error";
@@ -77,6 +78,12 @@ export function LeadForm({
       });
       if (!res.ok) throw new Error("bad status");
       setStatus("ok");
+      try {
+        sessionStorage.setItem(
+          NETAFF_KEY,
+          JSON.stringify({ eventId: crypto.randomUUID(), email: payload.email })
+        );
+      } catch {}
       form.reset();
       setStep(1);
       (window as unknown as { dataLayer?: unknown[] }).dataLayer?.push({

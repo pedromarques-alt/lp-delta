@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getClient } from "@/clients";
 import { Icon } from "@/core/components/Icon";
+import { NetaffiliationPixel } from "@/core/components/NetaffiliationPixel";
 
 const config = getClient();
 
@@ -45,6 +46,7 @@ export default function ThankYouPage() {
           </ol>
         </div>
       </div>
+      <NetaffiliationPixel />
     </section>
   );
 }
