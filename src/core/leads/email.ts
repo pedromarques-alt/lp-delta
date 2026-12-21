@@ -78,7 +78,15 @@ export async function sendLeadEmail(lead: Lead) {
     to.map((address) => transport.sendMail({ ...message, to: address }))
   );
   results.forEach((r, i) => {
-    if (r.status === "rejected") console.error(`[lead] email falhou para ${to[i]}`, r.reason);
+    if (r.status === "rejected") {
+      console.error(`[lead] email falhou para ${to[i]}`, r.reason);
+    } else {
+      // Resposta do SMTP: confirma que o servidor aceitou a mensagem para este destinatário.
+      const { accepted, rejected, response, messageId } = r.value;
+      console.log(
+        `[lead] email ${to[i]}: aceite=${JSON.stringify(accepted)} recusado=${JSON.stringify(rejected)} resposta="${response}" id=${messageId}`
+      );
+    }
   });
   if (results.every((r) => r.status === "rejected")) {
     throw new Error("nenhum email foi enviado");
